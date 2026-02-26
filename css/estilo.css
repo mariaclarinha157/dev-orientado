@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono&display=swap');
+
+body {
+    background-color: #1a1a2e; /* Azul escuro profundo */
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Use min-height para garantir que o body cubra a tela */
+    margin: 0;
+    overflow: hidden; /* Evita barras de rolagem indesejadas */
+}
+
+#painel-voo {
+    background: #16213e;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #0f3460;
+    text-align: center;
+    width: 400px; /* Aumentei um pouco a largura */
+    position: relative; /* Para posicionar a pista e o avião */
+    margin-bottom: 200px; /* Espaço para a pista */
+}
+
+h2 {
+    color: #4cc9f0;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+}
+
+#display {
+    background: #0f3460;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    margin-bottom: 25px;
+    border-left: 4px solid #4cc9f0;
+}
+
+#display p {
+    margin: 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+}
+
+strong {
+    color: #4cc9f0;
+}
+
+.controles {
+    display: flex;
+    flex-wrap: wrap; /* Para os botões se ajustarem melhor */
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: #4cc9f0;
+    color: #1a1a2e;
+    border: none;
+    padding: 12px 18px; /* Aumentei o padding */
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    flex: 1 1 calc(50% - 10px); /* Botões ocupam metade da largura, com gap */
+    max-width: 180px;
+}
+
+button:hover {
+    background: #4361ee;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 201, 240, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ESTILOS DA PISTA */
+#pista {
+    position: absolute; /* Para que a pista fique abaixo do painel */
+    bottom: -150px; /* Posição da pista abaixo do painel */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px; /* Largura da pista */
+    height: 120px;
+    background-color: #333; /* Cor do asfalto */
+    border-radius: 10px;
+    overflow: hidden; /* Para o avião não vazar para fora */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.7);
+    border: 2px solid #555;
+    display: flex; /* Para centralizar as linhas */
+    justify-content: center;
+    align-items: center;
+    z-index: -1; /* Manda a pista para trás */
+}
+
+#pista::before, #pista::after {
+    content: '';
+    position: absolute;
+    height: 8px;
+    background-color: #f0e68c; /* Cor das linhas da pista */
+}
+
+#pista::before { /* Linha central tracejada */
+    width: 90%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-image: linear-gradient(to right, #f0e68c 30%, transparent 30%, transparent 70%, #f0e68c 70%);
+    background-size: 30px 100%; /* Tamanho dos traços */
+}
+#pista::after { /* Linhas das bordas */
+    width: 98%;
+    top: 15px;
+    height: 4px;
+    background-color: #f0e68c;
+    box-shadow: 0 90px 0 #f0e68c;
+}
+
+
+/* ESTILOS DO AVIÃO */
+#aviao-visual {
+    font-size: 60px; /* Tamanho do ícone */
+    display: inline-block;
+    position: absolute; /* Posiciona dentro da pista */
+    left: 20px; /* Posição inicial na pista */
+    bottom: 50px; /* Altura inicial sobre a pista */
+    transition: all 2s ease-in-out; /* Transição para todas as propriedades */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1); /* Posição inicial no pátio */
+    z-index: 10;
+}
+
+/* Estado: Decolando/Em Voo */
+.em-voo {
+    transform: translateX(200px) translateY(-150px) rotate(-15deg) scale(1.2) !important; /* Mais alto e maior */
+    filter: drop-shadow(0 30px 20px rgba(0,0,0,0.3)) !important;
+}
+
+/* Estado: Aterrissado (chega em uma nova posição na pista) */
+.aterrissado {
+    transform: translateX(450px) translateY(0px) rotate(0deg) scale(1) !important; /* Pousa lá na frente */
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)) !important;
+}
+
+/* Estado: No Pátio (volta para a posição inicial) */
+.no-patio {
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1) !important;
+}

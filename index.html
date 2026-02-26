@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+    <div id="painel-voo">
+        <h2>Painel do Aeroporto</h2>
+        <div id="display">
+        </div>
+
+        <div class="controles">
+            <button onclick="meuVoo.decolar()">Decolar</button>
+            <button onclick="meuVoo.pousar()">Pousar</button>
+            <button onclick="meuVoo.atualizarAltitude(10000)">Subir Altitude</button>
+
+            <button onclick="meuVoo.atualizarAltitude(5000)">Subir Altitude</button>
+            <button onclick="meuVoo.atualizarAltitude(-5000)">Descer Altitude</button>
+        </div>
+
+        <div id="aviao-visual">✈️</div>
+    </div>
+    <script src="acript.js"></script>
+</body>
+
+</html>
